@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SKILLLIGENT HANDS TUTORS | CBT with Diagnostic Mode</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f7ff 0%, #e0e8f2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cbt-container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .host-header {
+            background: #0a2b3e;
+            padding: 1rem 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand span {
+            background: none;
+            -webkit-background-clip: unset;
+            color: #FFD966;
+        }
+        .stats-panel {
+            display: flex;
+            gap: 20px;
+            background: #1f4e6e;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .stats-panel div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-bar {
+            background: #fef9e6;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 500;
+            color: #1e293b;
+            flex-wrap: wrap;
+        }
+
+        .points-badge {
+            background: #ffedd5;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        .quiz-panel {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            color: #0c4a6e;
+            border-left: 5px solid #f59e0b;
+            padding-left: 1.2rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            text-align: left;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #0f172a;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #f59e0b;
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected-correct {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #14532d;
+        }
+
+        .option-btn.selected-wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #7f1a1a;
+        }
+
+        .feedback-area {
+            background: #f1f5f9;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin: 1.2rem 0 1.8rem;
+            font-size: 0.95rem;
+            border-left: 6px solid #f97316;
+        }
+
+        .feedback-correct {
+            background: #e6f7e6;
+            border-left-color: #2b9348;
+            color: #0e4f1f;
+        }
+        .feedback-wrong {
+            background: #ffe6e5;
+            border-left-color: #d00000;
+            color: #9b2226;
+        }
+
+        .next-btn {
+            background: #0f3b5c;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0.85rem 1.8rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .next-btn:hover:not(:disabled) {
+            background: #1e5a7d;
+            transform: scale(0.98);
+        }
+
+        .next-btn:disabled {
+            background: #b9c8da;
+            cursor: not-allowed;
+        }
+
+        .gameover-panel, .completion-panel, .diagnostic-panel {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .restart-btn {
+            background: #f97316;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            color: white;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: 1rem;
+        }
+        .restart-btn:hover {
+            background: #ea580c;
+            transform: scale(1.02);
+        }
+
+        .diagnostic-btn {
+            background: #2c6e9e;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            color: white;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .diagnostic-btn:hover {
+            background: #1e5a7d;
+        }
+
+        .reward-card, .diagnostic-card {
+            background: linear-gradient(135deg, #fef9c3, #fde047);
+            padding: 1.5rem;
+            border-radius: 2rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .diagnostic-card {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            text-align: left;
+        }
+        .trophy-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.2));
+        }
+        .strength-item, .weakness-item {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 1rem;
+        }
+        .strength-item {
+            background: #dcfce7;
+            border-left: 4px solid #22c55e;
+        }
+        .weakness-item {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+        }
+        footer {
+            background: #f8fafc;
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 0.8rem;
+            color: #475569;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 650px) {
+            .quiz-panel { padding: 1.5rem; }
+            .question-text { font-size: 1.3rem; }
+            .stats-panel { font-size: 0.75rem; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="cbt-container" id="cbtApp">
+    <div class="host-header">
+        <div class="brand">🏆 SKILLLIGENT HANDS <span>TUTORS</span></div>
+        <div class="stats-panel">
+            <div>❤️ <span id="attemptDisplayIcon">3</span> attempts</div>
+            <div>⭐ <span id="pointsDisplay">0</span> pts</div>
+        </div>
+    </div>
+    <div class="info-bar">
+        <span>📚 Lexis & Structure • Diagnostic Mode</span>
+        <div class="points-badge" id="rewardPreview">🏅 Diagnostic feedback after quiz</div>
+    </div>
+    <div id="dynamicContent">
+        <!-- dynamic content loads here -->
+    </div>
+    <footer>
+        © SKILLLIGENT HANDS TUTORS — diagnostic insights for mastery
+    </footer>
+</div>
+
+<script>
+    // ---------- ORIGINAL QUESTION BANK (50 questions) ----------
+    const RAW_QUESTIONS = [
+        { text: "The committee’s recommendation was that the matter ______ discussed at the next plenary.", options: ["should be", "be", "is", "will be"], correct: "be", category: "Subjunctive/Grammar" },
+        { text: "Hardly ______ the house when the phone rang.", options: ["had I left", "I had left", "did I leave", "I left"], correct: "had I left", category: "Inversion" },
+        { text: "Neither the manager nor his assistants ______ present at the meeting.", options: ["was", "is", "were", "has been"], correct: "were", category: "Subject-Verb Agreement" },
+        { text: "The politician’s speech was full of ______ that confused the audience.", options: ["clichés", "ambiguities", "platitudes", "euphemisms"], correct: "ambiguities", category: "Vocabulary" },
+        { text: "If I ______ you, I would accept the job offer.", options: ["am", "were", "had been", "have been"], correct: "were", category: "Conditionals" },
+        { text: "The chairman, along with his board members, ______ arriving shortly.", options: ["are", "is", "were", "have been"], correct: "is", category: "Subject-Verb Agreement" },
+        { text: "Each of the contestants ______ given a token prize.", options: ["were", "are", "was", "have been"], correct: "was", category: "Subject-Verb Agreement" },
+        { text: "The witness was ______ in her testimony, refusing to add or remove any detail.", options: ["verbose", "ambiguous", "laconic", "precise"], correct: "precise", category: "Vocabulary" },
+        { text: "Not only ______ late, but he also forgot the documents.", options: ["he arrived", "did he arrive", "arrived he", "he did arrive"], correct: "did he arrive", category: "Inversion" },
+        { text: "After the long walk, I was ______ tired to continue.", options: ["so", "very", "too", "such"], correct: "too", category: "Grammar (Adverbs)" },
+        { text: "The principal advised that every student ______ their homework promptly.", options: ["submits", "must submit", "submit", "submitted"], correct: "submit", category: "Subjunctive" },
+        { text: "The new policy is ______ unpopular with the staff.", options: ["notoriously", "consequently", "invariably", "respectably"], correct: "notoriously", category: "Vocabulary" },
+        { text: "The jury ______ divided in their opinions about the verdict.", options: ["was", "were", "is", "has been"], correct: "were", category: "Subject-Verb Agreement" },
+        { text: "She is one of those writers who ______ never satisfied with their work.", options: ["is", "are", "has been", "was"], correct: "are", category: "Subject-Verb Agreement" },
+        { text: "The CEO’s comments were ______ to the core issue, avoiding all distractions.", options: ["peripheral", "germane", "tangential", "redundant"], correct: "germane", category: "Vocabulary" },
+        { text: "______ the heavy rain, the match continued.", options: ["In spite", "Despite of", "Although", "Despite"], correct: "Despite", category: "Prepositions" },
+        { text: "The accused denied ______ the money.", options: ["to take", "taking", "to have taken", "having taken"], correct: "taking", category: "Gerunds/Infinitives" },
+        { text: "By this time next year, I ______ my degree.", options: ["will complete", "will have completed", "am completing", "complete"], correct: "will have completed", category: "Tenses" },
+        { text: "The manager’s explanation was so ______ that no one understood the new procedure.", options: ["explicit", "lucid", "abstruse", "coherent"], correct: "abstruse", category: "Vocabulary" },
+        { text: "The students would have arrived earlier if they ______ the bus.", options: ["missed", "hadn’t missed", "have missed", "don’t miss"], correct: "hadn’t missed", category: "Conditionals" },
+        { text: "The philanthropist’s generosity was ______; she gave away almost all her wealth.", options: ["sporadic", "nominal", "prodigious", "frugal"], correct: "prodigious", category: "Vocabulary" },
+        { text: "Please, could you ______ me your pen for a moment?", options: ["borrow", "lend", "loaned", "borrowed"], correct: "lend", category: "Vocabulary (confusables)" },
+        { text: "The politician’s promises turned out to be a ______ for votes.", options: ["panacea", "façade", "conundrum", "harbinger"], correct: "façade", category: "Vocabulary" },
+        { text: "The judge, as well as the jurors, ______ convinced of the defendant’s guilt.", options: ["were", "are", "was", "have been"], correct: "was", category: "Subject-Verb Agreement" },
+        { text: "I’d rather you ______ smoke in the office.", options: ["don’t", "won’t", "didn’t", "not"], correct: "didn’t", category: "Subjunctive/Past tense" },
+        { text: "The manager’s remarks were ______, making the employees feel hopeless.", options: ["exhilarating", "salubrious", "debilitating", "innocuous"], correct: "debilitating", category: "Vocabulary" },
+        { text: "The old building, with all its antique furniture, ______ destroyed in the fire.", options: ["were", "are", "was", "have been"], correct: "was", category: "Subject-Verb Agreement" },
+        { text: "______ he is wealthy, he lives a very simple life.", options: ["Whereas", "Despite", "Because", "Hence"], correct: "Whereas", category: "Conjunctions" },
+        { text: "The CEO’s decision to downsize was ______; it was unavoidable given the losses.", options: ["capricious", "arbitrary", "imperative", "superfluous"], correct: "imperative", category: "Vocabulary" },
+        { text: "If she ______ the warning, she wouldn’t be in trouble now.", options: ["heeded", "had heeded", "would heed", "has heeded"], correct: "had heeded", category: "Conditionals (Mixed)" },
+        { text: "The critic’s review was so ______ that even the author had to admit the flaws.", options: ["scathing", "laudatory", "nonchalant", "ambiguous"], correct: "scathing", category: "Vocabulary" },
+        { text: "The company’s profits have increased ______ since the new manager took over.", options: ["sporadically", "marginally", "exponentially", "intermittently"], correct: "exponentially", category: "Vocabulary" },
+        { text: "She is the kind of employee who always does her work with meticulous ______.", options: ["negligence", "haste", "precision", "levity"], correct: "precision", category: "Vocabulary" },
+        { text: "The two theories are so similar that it is difficult to ______ between them.", options: ["differ", "differentiate", "defer", "diffuse"], correct: "differentiate", category: "Vocabulary" },
+        { text: "The newly elected president promised to ______ corruption in all its forms.", options: ["perpetuate", "condone", "eradicate", "exacerbate"], correct: "eradicate", category: "Vocabulary" },
+        { text: "The speech was filled with ______ statements that repeated the same ideas.", options: ["succinct", "tautological", "profound", "paradoxical"], correct: "tautological", category: "Vocabulary" },
+        { text: "______ the challenges, the team remained optimistic.", options: ["In view of", "With regard to", "Notwithstanding", "In spite"], correct: "Notwithstanding", category: "Prepositions/Conjunctions" },
+        { text: "The manager’s aloofness was often mistaken for ______ by new employees.", options: ["humility", "arrogance", "shyness", "diligence"], correct: "arrogance", category: "Vocabulary" },
+        { text: "The new software is ______ with older operating systems.", options: ["incompatible", "incomparable", "incommensurate", "incontrovertible"], correct: "incompatible", category: "Vocabulary" },
+        { text: "He is very ______; he changes his mind about careers every few months.", options: ["resolute", "consistent", "fickle", "tenacious"], correct: "fickle", category: "Vocabulary" },
+        { text: "The diplomat’s response was carefully ______ to avoid offending either party.", options: ["ambiguous", "explicit", "candid", "brusque"], correct: "ambiguous", category: "Vocabulary" },
+        { text: "The rise in crime is ______ to the rise in unemployment, according to the report.", options: ["attributed", "contributed", "distributed", "retributed"], correct: "attributed", category: "Vocabulary" },
+        { text: "The CEO’s sudden resignation cast a ______ over the company’s future.", options: ["pall", "ray", "glimmer", "shadow"], correct: "pall", category: "Vocabulary" },
+        { text: "The teacher’s explanation was so ______ that even the weakest student understood.", options: ["convoluted", "esoteric", "lucid", "taciturn"], correct: "lucid", category: "Vocabulary" },
+        { text: "The committee finally ______ on the proposal after three hours of debate.", options: ["decided", "resolved", "concluded", "agreed"], correct: "decided", category: "Vocabulary/Verbs" },
+        { text: "His argument was based on a ______ fallacy, making his conclusion invalid.", options: ["logical", "rhetorical", "factual", "harmless"], correct: "logical", category: "Vocabulary" },
+        { text: "The new policy is so ______ that different departments interpret it differently.", options: ["precise", "stringent", "nebulous", "explicit"], correct: "nebulous", category: "Vocabulary" },
+        { text: "The general’s speech was intended to ______ the troops before the battle.", options: ["demoralize", "placate", "galvanize", "pacify"], correct: "galvanize", category: "Vocabulary" },
+        { text: "The company’s failure was ______; it had been mismanaged for years.", options: ["sudden", "inevitable", "fortuitous", "negligible"], correct: "inevitable", category: "Vocabulary" },
+        { text: "She has a ______ memory for faces; she never forgets anyone she’s met.", options: ["fallible", "porous", "prodigious", "fragile"], correct: "prodigious", category: "Vocabulary" }
+    ];
+
+    const POINTS_PER_CORRECT = 10;
+    
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function buildShuffledQuestions() {
+        let qCopy = RAW_QUESTIONS.map(q => ({
+            text: q.text,
+            correct: q.correct,
+            options: [...q.options],
+            category: q.category
+        }));
+        qCopy = shuffleArray(qCopy);
+        qCopy.forEach(q => {
+            q.options = shuffleArray([...q.options]);
+        });
+        return qCopy;
+    }
+
+    // GLOBAL STATE
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let attemptsLeft = 3;
+    let totalPoints = 0;
+    let answerLocked = false;
+    let selectedOptionText = null;
+    let isAnswerCorrect = false;
+    let gameActive = true;
+    let quizCompleted = false;
+    let questionsAnsweredCorrect = 0;
+    let totalQuestionsCount = 0;
+    
+    // Diagnostic tracking: store each question result
+    let questionResults = []; // { text, category, userAnswer, isCorrect, correctAnswer }
+
+    const dynamicContainer = document.getElementById("dynamicContent");
+    const attemptDisplaySpan = document.getElementById("attemptDisplayIcon");
+    const pointsDisplaySpan = document.getElementById("pointsDisplay");
+    const rewardPreviewSpan = document.getElementById("rewardPreview");
+
+    function updateUIStats() {
+        attemptDisplaySpan.innerText = attemptsLeft;
+        pointsDisplaySpan.innerText = totalPoints;
+        if (!gameActive) {
+            rewardPreviewSpan.innerHTML = "💀 Attempts exhausted";
+        } else if (quizCompleted) {
+            rewardPreviewSpan.innerHTML = "📊 Diagnostic ready! View analysis below 📊";
+        } else {
+            rewardPreviewSpan.innerHTML = `⭐ +${POINTS_PER_CORRECT} pts per correct | Diagnostic mode active`;
+        }
+    }
+
+    // Diagnostic analysis and recommendations
+    function showDiagnosticReport() {
+        const total = questionResults.length;
+        const correctCount = questionResults.filter(r => r.isCorrect).length;
+        const percentage = (correctCount / total) * 100;
+        
+        // Analyze by category
+        const categoryStats = {};
+        questionResults.forEach(res => {
+            if (!categoryStats[res.category]) {
+                categoryStats[res.category] = { correct: 0, total: 0 };
+            }
+            categoryStats[res.category].total++;
+            if (res.isCorrect) categoryStats[res.category].correct++;
+        });
+        
+        const strengths = [];
+        const weaknesses = [];
+        for (const [cat, stats] of Object.entries(categoryStats)) {
+            const catPercent = (stats.correct / stats.total) * 100;
+            if (catPercent >= 70) {
+                strengths.push({ category: cat, percent: catPercent, correct: stats.correct, total: stats.total });
+            } else if (catPercent < 50 && stats.total >= 2) {
+                weaknesses.push({ category: cat, percent: catPercent, correct: stats.correct, total: stats.total });
+            }
+        }
+        
+        // Generate recommendations
+        let recommendations = "";
+        if (weaknesses.length > 0) {
+            recommendations = `<strong>📌 Focus Areas:</strong><br>${weaknesses.map(w => `• ${w.category}: ${w.correct}/${w.total} correct (${w.percent.toFixed(0)}%). Review ${w.category.toLowerCase()} rules and practice more.`).join('<br>')}`;
+        } else if (percentage < 60) {
+            recommendations = "💡 Consider revisiting fundamental grammar rules (subject-verb agreement, tenses, conditionals) and building vocabulary through reading.";
+        } else {
+            recommendations = "🌟 Excellent work! To reach mastery, practice with advanced sentence correction and timed quizzes.";
+        }
+        
+        const reward = getRewardAndTrophy(percentage, totalPoints);
+        
+        dynamicContainer.innerHTML = `
+            <div class="diagnostic-panel">
+                <div style="background: #eef2ff; border-radius: 2rem; padding: 1.8rem">
+                    <h2>📊 DIAGNOSTIC REPORT 📊</h2>
+                    <p><strong>${correctCount} / ${total} correct</strong> (${percentage.toFixed(1)}%)<br>🏅 Total Score: ${totalPoints} points</p>
+                    
+                    <div class="diagnostic-card">
+                        <h3>🔍 Performance Analysis</h3>
+                        <div style="margin: 1rem 0">
+                            <h4>✅ Strengths (≥70%)</h4>
+                            ${strengths.length ? strengths.map(s => `<div class="strength-item">✔ ${s.category}: ${s.correct}/${s.total} (${s.percent.toFixed(0)}%)</div>`).join('') : '<div class="strength-item">📖 Keep practicing — you\'ll develop strengths soon!</div>'}
+                        </div>
+                        <div style="margin: 1rem 0">
+                            <h4>⚠️ Areas for Improvement</h4>
+                            ${weaknesses.length ? weaknesses.map(w => `<div class="weakness-item">📘 ${w.category}: ${w.correct}/${w.total} correct (${w.percent.toFixed(0)}%)</div>`).join('') : '<div class="weakness-item">🎯 Great balance! No major weak areas detected.</div>'}
+                        </div>
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: white; border-radius: 1rem;">
+                            <h4>📝 Personalized Recommendations</h4>
+                            <p>${recommendations}</p>
+                            <p style="font-size:0.9rem; margin-top:0.8rem;"><em>From SKILLLIGENT HANDS TUTORS: Consistent practice builds mastery. Focus on your weak categories.</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="reward-card" style="margin-top:1rem; background: linear-gradient(135deg, #fef9c3, #fde047);">
+                        <div class="trophy-icon">${reward.emoji}</div>
+                        <h3>${reward.title}</h3>
+                        <p>${reward.message}</p>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <button class="restart-btn" id="diagnosticRestartBtn">🔄 START NEW QUIZ (RESHUFFLE)</button>
+                        <button class="diagnostic-btn" id="viewMistakesBtn">📋 REVIEW MISTAKES</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById("diagnosticRestartBtn")?.addEventListener("click", () => restartGame());
+        document.getElementById("viewMistakesBtn")?.addEventListener("click", () => showMistakesReview());
+        updateUIStats();
+    }
+    
+    function showMistakesReview() {
+        const mistakes = questionResults.filter(r => !r.isCorrect);
+        if (mistakes.length === 0) {
+            alert("🎉 Perfect! No mistakes to review. Amazing work!");
+            return;
+        }
+        let mistakesHtml = `<div class="diagnostic-panel"><div style="background:#fef2f2; border-radius:2rem; padding:1.5rem"><h3>📖 Review Your Mistakes (${mistakes.length})</h3>`;
+        mistakes.forEach((m, idx) => {
+            mistakesHtml += `
+                <div style="background:white; margin:1rem 0; padding:1rem; border-radius:1rem; text-align:left;">
+                    <strong>${idx+1}. ${escapeHtml(m.text)}</strong><br>
+                    ❌ Your answer: ${escapeHtml(m.userAnswer)}<br>
+                    ✅ Correct: ${escapeHtml(m.correctAnswer)}<br>
+                    <span style="font-size:0.85rem; color:#475569;">📂 Category: ${m.category}</span>
+                </div>
+            `;
+        });
+        mistakesHtml += `<button class="restart-btn" id="backToDiagnosticBtn">← BACK TO DIAGNOSTIC</button></div></div>`;
+        dynamicContainer.innerHTML = mistakesHtml;
+        document.getElementById("backToDiagnosticBtn")?.addEventListener("click", () => showDiagnosticReport());
+    }
+    
+    function getRewardAndTrophy(percentage, points) {
+        if (percentage >= 80) return { title: "🏆 GOLDEN SCHOLAR TROPHY 🏆", message: "Exceptional mastery! Diagnostic: Top-tier performer!", emoji: "🏆✨" };
+        if (percentage >= 60) return { title: "🥈 SILVER ACHIEVER CUP 🥈", message: "Great! Diagnostic shows solid understanding.", emoji: "🥈📚" };
+        if (percentage >= 40) return { title: "🥉 BRONZE MENTOR BADGE 🥉", message: "Good effort. Diagnostic recommends targeted practice.", emoji: "🥉⭐" };
+        return { title: "🌱 ASPIRANT'S CREST 🌱", message: "Diagnostic mode activated: Review weak areas to level up!", emoji: "🌱📖" };
+    }
+
+    function renderGameOver() {
+        dynamicContainer.innerHTML = `
+            <div class="gameover-panel">
+                <h2>⛔ GAME OVER ⛔</h2>
+                <p>You exhausted all attempts.<br>Points: ${totalPoints} ⭐</p>
+                <div class="diagnostic-card" style="background:#ffe6e5;">
+                    <h3>📊 Partial Diagnostic</h3>
+                    <p>You answered ${questionsAnsweredCorrect} questions correctly before game over.</p>
+                    <p>💡 Recommendation: Review subject-verb agreement, conditionals, and vocabulary.</p>
+                </div>
+                <button class="restart-btn" id="restartGameBtn">🔄 START OVER & RESHUFFLE</button>
+            </div>
+        `;
+        document.getElementById("restartGameBtn")?.addEventListener("click", () => restartGame());
+        updateUIStats();
+    }
+
+    function renderCompletion() {
+        // Save final results for diagnostic
+        showDiagnosticReport(); // full diagnostic mode
+    }
+
+    function renderQuestion() {
+        if (!gameActive) return;
+        if (quizCompleted) {
+            renderCompletion();
+            return;
+        }
+        if (currentIndex >= currentQuestions.length) {
+            quizCompleted = true;
+            renderCompletion();
+            return;
+        }
+        const q = currentQuestions[currentIndex];
+        let optionsHtml = "";
+        q.options.forEach(opt => {
+            let additionalClass = "";
+            let disabledAttr = answerLocked ? "disabled" : "";
+            if (answerLocked && selectedOptionText === opt) {
+                additionalClass = isAnswerCorrect ? "selected-correct" : "selected-wrong";
+            }
+            optionsHtml += `<button class="option-btn ${additionalClass}" data-opt="${escapeHtml(opt)}" ${disabledAttr} style="${answerLocked && opt === q.correct && !isAnswerCorrect ? 'border: 2px solid #22c55e; background:#f0fdf4;' : ''}">${escapeHtml(opt)}</button>`;
+        });
+        
+        let feedbackHtml = "";
+        if (answerLocked) {
+            if (isAnswerCorrect) {
+                feedbackHtml = `<div class="feedback-area feedback-correct">✅ Correct! +${POINTS_PER_CORRECT} pts. "${escapeHtml(selectedOptionText)}" is right.</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback-area feedback-wrong">❌ Wrong. Your answer: "${escapeHtml(selectedOptionText)}". Correct: "${escapeHtml(q.correct)}".<br>⚠️ Attempt left: ${attemptsLeft}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback-area">📌 Diagnostic active: Each answer helps us analyze your strengths. ${attemptsLeft} attempt(s) left.</div>`;
+        }
+        
+        const nextDisabled = !answerLocked ? "disabled" : "";
+        const nextText = (currentIndex + 1 === currentQuestions.length) ? "🏁 FINISH & GET DIAGNOSTIC 🏁" : "NEXT →";
+        
+        const mainHtml = `
+            <div class="quiz-panel">
+                <div class="question-text">${escapeHtml(q.text)}</div>
+                <div class="options-grid" id="optionsGrid">${optionsHtml}</div>
+                <div id="feedbackContainer">${feedbackHtml}</div>
+                <button class="next-btn" id="nextQuestionBtn" ${nextDisabled}>${nextText}</button>
+            </div>
+        `;
+        dynamicContainer.innerHTML = mainHtml;
+        
+        if (!answerLocked && gameActive && !quizCompleted) {
+            document.querySelectorAll(".option-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    if (answerLocked || !gameActive) return;
+                    handleAnswer(btn.getAttribute("data-opt"));
+                });
+            });
+        }
+        document.getElementById("nextQuestionBtn")?.addEventListener("click", () => { if (answerLocked) goToNextQuestion(); });
+        updateUIStats();
+    }
+    
+    function handleAnswer(chosen) {
+        if (answerLocked || !gameActive || quizCompleted) return;
+        const q = currentQuestions[currentIndex];
+        const isCorrect = (chosen === q.correct);
+        selectedOptionText = chosen;
+        isAnswerCorrect = isCorrect;
+        
+        // Store for diagnostic
+        questionResults.push({
+            text: q.text,
+            category: q.category,
+            userAnswer: chosen,
+            isCorrect: isCorrect,
+            correctAnswer: q.correct
+        });
+        
+        if (isCorrect) {
+            totalPoints += POINTS_PER_CORRECT;
+            questionsAnsweredCorrect++;
+        } else {
+            attemptsLeft--;
+            if (attemptsLeft <= 0) {
+                gameActive = false;
+                answerLocked = true;
+                updateUIStats();
+                renderGameOver();
+                return;
+            }
+        }
+        answerLocked = true;
+        renderQuestion();
+    }
+    
+    function goToNextQuestion() {
+        if (!answerLocked) return;
+        if (!gameActive) return;
+        currentIndex++;
+        answerLocked = false;
+        selectedOptionText = null;
+        isAnswerCorrect = false;
+        if (currentIndex >= currentQuestions.length) {
+            quizCompleted = true;
+            renderCompletion();
+            return;
+        }
+        renderQuestion();
+    }
+    
+    function restartGame() {
+        gameActive = true;
+        quizCompleted = false;
+        answerLocked = false;
+        selectedOptionText = null;
+        isAnswerCorrect = false;
+        attemptsLeft = 3;
+        totalPoints = 0;
+        questionsAnsweredCorrect = 0;
+        currentIndex = 0;
+        questionResults = [];
+        currentQuestions = buildShuffledQuestions();
+        totalQuestionsCount = currentQuestions.length;
+        renderQuestion();
+        updateUIStats();
+    }
+    
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    function initApp() {
+        currentQuestions = buildShuffledQuestions();
+        totalQuestionsCount = currentQuestions.length;
+        questionResults = [];
+        gameActive = true;
+        quizCompleted = false;
+        answerLocked = false;
+        attemptsLeft = 3;
+        totalPoints = 0;
+        questionsAnsweredCorrect = 0;
+        currentIndex = 0;
+        renderQuestion();
+        updateUIStats();
+    }
+    
+    initApp();
+</script>
+</body>
+</html>
